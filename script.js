@@ -2,34 +2,38 @@
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
-menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    menuToggle.classList.toggle('active');
-});
-
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        menuToggle.classList.remove('active');
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        menuToggle.classList.toggle('active');
     });
-});
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            menuToggle.classList.remove('active');
+        });
+    });
+}
 
 // ==================== NAVBAR SCROLL EFFECT ====================
 const navbar = document.getElementById('navbar');
 let lastScroll = 0;
 
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-    
-    lastScroll = currentScroll;
-});
+if (navbar) {
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        lastScroll = currentScroll;
+    });
+}
 
 // ==================== ACTIVE SECTION HIGHLIGHTING ====================
 const sections = document.querySelectorAll('section');
@@ -57,9 +61,11 @@ window.addEventListener('scroll', () => {
 // ==================== SMOOTH SCROLLING ====================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
         if (target) {
+            e.preventDefault();
             target.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
@@ -89,28 +95,31 @@ sections.forEach(section => {
 // ==================== SCROLL TO TOP BUTTON ====================
 const scrollTopBtn = document.getElementById('scrollTop');
 
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 500) {
-        scrollTopBtn.classList.add('visible');
-    } else {
-        scrollTopBtn.classList.remove('visible');
-    }
-});
-
-scrollTopBtn.addEventListener('click', () => {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+if (scrollTopBtn) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            scrollTopBtn.classList.add('visible');
+        } else {
+            scrollTopBtn.classList.remove('visible');
+        }
     });
-});
+
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
 
 // ==================== TYPEWRITER EFFECT ====================
 const typewriter = document.getElementById('typewriter');
 const texts = [
-    'Electronics & Telecommunication Engineering Student',
-    'Frontend Developer',
+    'Software Engineer',
+    'Full-Stack Developer',
+    'AI/ML Enthusiast',
     'Problem Solver',
-    'Tech Enthusiast'
+    'DSA Enthusiast'
 ];
 let textIndex = 0;
 let charIndex = 0;
@@ -141,57 +150,9 @@ function type() {
     setTimeout(type, typeSpeed);
 }
 
-setTimeout(type, 1000);
-
-// ==================== COUNTER ANIMATION ====================
-function animateCounter(element, target, duration = 2000) {
-    let start = 0;
-    const increment = target / (duration / 16);
-    
-    const timer = setInterval(() => {
-        start += increment;
-        if (start >= target) {
-            element.textContent = target + '+';
-            clearInterval(timer);
-        } else {
-            element.textContent = Math.floor(start);
-        }
-    }, 16);
+if (typewriter) {
+    setTimeout(type, 1000);
 }
-
-const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const target = parseInt(entry.target.dataset.target);
-            animateCounter(entry.target, target);
-            statObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.5 });
-
-document.querySelectorAll('.stat-number').forEach(stat => {
-    statObserver.observe(stat);
-});
-
-// ==================== SKILL PROGRESS BARS ====================
-const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const progressBars = entry.target.querySelectorAll('.skill-progress');
-            progressBars.forEach(bar => {
-                const progress = bar.dataset.progress;
-                setTimeout(() => {
-                    bar.style.width = progress + '%';
-                }, 200);
-            });
-            skillObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.3 });
-
-document.querySelectorAll('.skill-card').forEach(card => {
-    skillObserver.observe(card);
-});
 
 // ==================== PROJECT CARD NUMBERS ANIMATION ====================
 const numberObserver = new IntersectionObserver((entries) => {
@@ -246,7 +207,7 @@ document.querySelectorAll('[data-tilt]').forEach(element => {
 const cursorDot = document.getElementById('cursorDot');
 const cursorOutline = document.getElementById('cursorOutline');
 
-if (window.innerWidth > 768) {
+if (cursorDot && cursorOutline && window.innerWidth > 768) {
     window.addEventListener('mousemove', (e) => {
         const posX = e.clientX;
         const posY = e.clientY;
@@ -278,29 +239,32 @@ if (window.innerWidth > 768) {
 
 // ==================== THEME TOGGLE ====================
 const themeToggle = document.getElementById('themeToggle');
-const themeIcon = themeToggle.querySelector('.theme-icon');
 let isDarkMode = false;
 
-// Check for saved theme preference
-if (localStorage.getItem('darkMode') === 'enabled') {
-    document.body.classList.add('dark-mode');
-    themeIcon.textContent = '☀️';
-    isDarkMode = true;
-}
+if (themeToggle) {
+    const themeIcon = themeToggle.querySelector('.theme-icon');
 
-themeToggle.addEventListener('click', () => {
-    isDarkMode = !isDarkMode;
-    
-    if (isDarkMode) {
+    // Check for saved theme preference
+    if (localStorage.getItem('darkMode') === 'enabled') {
         document.body.classList.add('dark-mode');
-        themeIcon.textContent = '☀️';
-        localStorage.setItem('darkMode', 'enabled');
-    } else {
-        document.body.classList.remove('dark-mode');
-        themeIcon.textContent = '🌙';
-        localStorage.setItem('darkMode', null);
+        if (themeIcon) themeIcon.textContent = '☀️';
+        isDarkMode = true;
     }
-});
+
+    themeToggle.addEventListener('click', () => {
+        isDarkMode = !isDarkMode;
+
+        if (isDarkMode) {
+            document.body.classList.add('dark-mode');
+            if (themeIcon) themeIcon.textContent = '☀️';
+            localStorage.setItem('darkMode', 'enabled');
+        } else {
+            document.body.classList.remove('dark-mode');
+            if (themeIcon) themeIcon.textContent = '🌙';
+            localStorage.setItem('darkMode', null);
+        }
+    });
+}
 
 // ==================== RIPPLE EFFECT ====================
 document.querySelectorAll('.ripple').forEach(button => {
@@ -339,89 +303,92 @@ window.addEventListener('scroll', () => {
 
 // ==================== PARTICLE ANIMATION ====================
 const canvas = document.getElementById('particleCanvas');
-const ctx = canvas.getContext('2d');
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+if (canvas) {
+    const ctx = canvas.getContext('2d');
 
-class Particle {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 3 + 1;
-        this.speedX = Math.random() * 1 - 0.5;
-        this.speedY = Math.random() * 1 - 0.5;
-        this.opacity = Math.random() * 0.5 + 0.2;
-    }
-    
-    update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        
-        if (this.x > canvas.width || this.x < 0) {
-            this.speedX = -this.speedX;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 3 + 1;
+            this.speedX = Math.random() * 1 - 0.5;
+            this.speedY = Math.random() * 1 - 0.5;
+            this.opacity = Math.random() * 0.5 + 0.2;
         }
-        
-        if (this.y > canvas.height || this.y < 0) {
-            this.speedY = -this.speedY;
+
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+
+            if (this.x > canvas.width || this.x < 0) {
+                this.speedX = -this.speedX;
+            }
+
+            if (this.y > canvas.height || this.y < 0) {
+                this.speedY = -this.speedY;
+            }
+        }
+
+        draw() {
+            ctx.fillStyle = `rgba(0, 109, 119, ${this.opacity})`;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
         }
     }
-    
-    draw() {
-        ctx.fillStyle = `rgba(0, 109, 119, ${this.opacity})`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
+
+    const particles = [];
+    const particleCount = 50;
+
+    function initParticles() {
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
     }
-}
 
-const particles = [];
-const particleCount = 50;
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-function initParticles() {
-    for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
+        particles.forEach(particle => {
+            particle.update();
+            particle.draw();
+        });
+
+        connectParticles();
+        requestAnimationFrame(animateParticles);
     }
-}
 
-function animateParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    particles.forEach(particle => {
-        particle.update();
-        particle.draw();
-    });
-    
-    connectParticles();
-    requestAnimationFrame(animateParticles);
-}
+    function connectParticles() {
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
-function connectParticles() {
-    for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            
-            if (distance < 120) {
-                ctx.strokeStyle = `rgba(0, 109, 119, ${0.2 * (1 - distance / 120)})`;
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.moveTo(particles[i].x, particles[i].y);
-                ctx.lineTo(particles[j].x, particles[j].y);
-                ctx.stroke();
+                if (distance < 120) {
+                    ctx.strokeStyle = `rgba(0, 109, 119, ${0.2 * (1 - distance / 120)})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.stroke();
+                }
             }
         }
     }
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    initParticles();
+    animateParticles();
 }
-
-window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-});
-
-initParticles();
-animateParticles();
 
 // ==================== SCROLL REVEAL ANIMATIONS ====================
 const revealElements = document.querySelectorAll('.skill-card, .project-card, .contact-card, .about-text, .timeline');
@@ -528,7 +495,7 @@ document.body.appendChild(progressBar);
 window.addEventListener('scroll', () => {
     const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = (winScroll / height) * 100;
+    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
     progressBar.style.width = scrolled + '%';
 });
 
@@ -622,6 +589,9 @@ style.textContent = `
 document.head.appendChild(style);
 
 // ==================== FORM VALIDATION (if contact form exists) ====================
+// NOTE: The portfolio currently has no contact form / backend. This code
+// only activates if a <form> is present inside #contact, and it does not
+// claim to send an email anywhere unless real submission logic is added.
 const contactForm = document.querySelector('#contact form');
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
